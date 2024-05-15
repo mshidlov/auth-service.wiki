@@ -3,6 +3,32 @@ Username and password authentication is a standard method of verifying a user’
 
 Implementing username and password authentication requires careful consideration to ensure security, usability, and scalability. Here are the main considerations:
 
+## Password Security
+Password security is a critical aspect of protecting user data and maintaining the integrity of any online system. Effective password security measures include using strong, unique passwords for different accounts, implementing multi-factor authentication, and regularly updating passwords. Weak or reused passwords can be easily compromised, leading to unauthorized access and potential data breaches. Organizations must educate users on creating secure passwords and employ robust backend mechanisms to store and manage these passwords safely.
+
+### Hashing
+Hashing is a process that transforms a plain-text password into a fixed-length string of characters, which is typically a hash value, using a cryptographic hash function. This process ensures that the original password cannot be easily retrieved from the hash. When a user logs in, their password is hashed and compared to the stored hash value. Secure hashing algorithms, such as SHA-256 or bcrypt, are designed to be computationally intensive, making it difficult for attackers to crack passwords through brute force attacks.
+
+### Salting
+Salting involves adding a unique, random string of characters to each password before it is hashed. This ensures that even if two users have the same password, their hashes will be different. Salts defend against precomputed hash attacks, such as rainbow tables, by making it impractical to use the same hash function output for different inputs. Each user's salt should be stored securely alongside the hash in the database, ensuring that even if an attacker obtains the hashes, they cannot use precomputed tables to crack the passwords.
+
+### Peppering
+Peppering is an additional layer of security where a secret value, known as a pepper, is added to the password before hashing. Unlike salts, peppers are not stored with the password but are kept secret, ideally within the application code or a secure environment. This makes it more challenging for an attacker to crack the password hashes, even if they gain access to the database, as they would also need the secret pepper value. Peppering is used in conjunction with salting to further strengthen password protection.
+
+### Storing Passwords in a Different Table
+Storing passwords in a separate table from other user information can enhance security by reducing the risk of a full database breach. If an attacker gains access to one table, they won't automatically have access to password data. This method involves using strict access controls and different encryption keys for the password table, ensuring an extra layer of protection. It also allows for more granular monitoring and auditing of access to sensitive password information.
+
+### Storing Password History
+Storing a history of previously used passwords helps enforce password policies by preventing users from reusing old passwords. This practice can mitigate the risk of compromised accounts due to recycled passwords. When a user changes their password, the new password is checked against the stored history to ensure it hasn't been used before within a certain number of previous iterations. Properly managing password history requires secure storage mechanisms, similar to those used for current passwords, to prevent unauthorized access.
+
+### Password Requirements
+Implementing strong password requirements is essential for enhancing security. These requirements typically include a minimum length, the inclusion of uppercase and lowercase letters, numbers, and special characters. For example, a secure password might need to be at least 12 characters long and contain a mix of character types to reduce the likelihood of being guessed or cracked. Enforcing these requirements encourages users to create more complex passwords, thereby increasing the overall security of the system and protecting against brute force and dictionary attacks.
+
+## Privacy
+### Username Policy
+Email scraping exploits can take advantage of applications that use email addresses as unique identifiers, revealing whether an email is already registered. This occurs because such applications might display different error messages when a user tries to sign up with an existing email or attempts to log in with an incorrect password, inadvertently disclosing the presence of an account. To prevent these privacy breaches, it's advisable to use usernames as unique identifiers instead of email addresses. By doing so, applications can better protect user privacy and prevent attackers from easily determining which emails are associated with accounts, thereby reducing the risk of exploitation.
+
+
 ## Security
 ### Password Storage
 Store passwords securely using strong hashing algorithms like bcrypt, Argon2, or scrypt. Avoid using outdated algorithms like MD5 or SHA-1.
@@ -23,9 +49,6 @@ Enhance security by requiring an additional form of verification, such as a text
 Implement a secure password reset mechanism that uses email or phone verification and temporary, expiring tokens.
 
 
-## Privacy
-### Username Policy
-Email scraping exploits can take advantage of applications that use email addresses as unique identifiers, revealing whether an email is already registered. This occurs because such applications might display different error messages when a user tries to sign up with an existing email or attempts to log in with an incorrect password, inadvertently disclosing the presence of an account. To prevent these privacy breaches, it's advisable to use usernames as unique identifiers instead of email addresses. By doing so, applications can better protect user privacy and prevent attackers from easily determining which emails are associated with accounts, thereby reducing the risk of exploitation.
 
 ## Usability
 ### Password Policy
