@@ -2,11 +2,12 @@
 Account linking is a feature that allows you to associate different login methods to the same account. 
 For example, users could log in to the same application account with two different SSO providers, like Google and GitHub.
 
-## Automatic Account Linking
-Automatic Account linking is a feature that allows you to associate different login methods to the same account when a user tries to log in with a different authentication method than the one they originally signed up with.
+## What is Automatic Account Linking?
+Automatic account linking is a feature that allows you to associate different login methods to the same account when a user tries to log in using a different authentication method than the one they originally signed up with.
 
 For example, users sign in with Google SSO and then try to log in to the application with GitHub SSO. With Automatic Account linking, the application can automatically log the user into the existing account if the email identifier is identical.
 
+## Why do we only support Authenticated Account Linking?
 While Automatic Account Linking can provide a seamless user experience by allowing users to associate different login methods to the same account, there are several reasons why _**we do not support automated account linking**_ and support only authenticated account linking.
 
 1. **Security:** If not implemented correctly, automated account linking can potentially lead to unauthorized access. For instance, if two accounts are automatically linked based on the same email ID, an attacker who gains access to one account could potentially gain access to the other. We add an extra layer of security by requiring users to authenticate before adding a new login method.
