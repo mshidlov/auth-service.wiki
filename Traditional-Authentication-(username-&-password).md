@@ -4,25 +4,31 @@ Username and password authentication is a standard method of verifying a user’
 Implementing username and password authentication requires careful consideration to ensure security, usability, and scalability. Here are the main considerations:
 
 ## Password Security
-Password security is a critical aspect of protecting user data and maintaining the integrity of any online system. Effective password security measures include using strong, unique passwords for different accounts, implementing multi-factor authentication, and regularly updating passwords. Weak or reused passwords can be easily compromised, leading to unauthorized access and potential data breaches. Organizations must educate users on creating secure passwords and employ robust backend mechanisms to store and manage these passwords safely.
+Password security is a fundamental aspect of safeguarding user data and maintaining the integrity of online systems. Effective password security involves not only creating strong passwords but also implementing robust backend mechanisms to protect stored passwords from unauthorized access. This includes techniques like hashing, salting, and peppering, as well as policies and best practices, organizations can significantly reduce the risk of data breaches and unauthorized access.
 
-### Hashing
-Hashing is a process that transforms a plain-text password into a fixed-length string of characters, which is typically a hash value, using a cryptographic hash function. This process ensures that the original password cannot be easily retrieved from the hash. When a user logs in, their password is hashed and compared to the stored hash value. Secure hashing algorithms, such as SHA-256 or bcrypt, are designed to be computationally intensive, making it difficult for attackers to crack passwords through brute force attacks.
+### Password Hashing
+Hashing is a method used to transform plain-text passwords into fixed-length strings of characters, known as hash values, using cryptographic hash functions. This process ensures that the original password cannot be easily retrieved from the hash. Secure hashing algorithms like bcrypt, SHA-256, or Argon2 are designed to be computationally intensive, making it difficult for attackers to use brute force attacks to crack passwords.
 
-### Salting
-Salting involves adding a unique, random string of characters to each password before it is hashed. This ensures that even if two users have the same password, their hashes will be different. Salts defend against precomputed hash attacks, such as rainbow tables, by making it impractical to use the same hash function output for different inputs. Each user's salt should be stored securely alongside the hash in the database, ensuring that even if an attacker obtains the hashes, they cannot use precomputed tables to crack the passwords.
+### Hash Salting
+Salting involves adding a unique, random string of characters to each password before hashing. This ensures that even if two users have the same password, their hashes will be different. Salting protects against precomputed hash attacks, such as rainbow tables, by making it impractical to use the same hash function output for different inputs. Each user's salt should be securely stored alongside the hash in the database.
 
-### Peppering
-Peppering is an additional layer of security where a secret value, known as a pepper, is added to the password before hashing. Unlike salts, peppers are not stored with the password but are kept secret, ideally within the application code or a secure environment. This makes it more challenging for an attacker to crack the password hashes, even if they gain access to the database, as they would also need the secret pepper value. Peppering is used in conjunction with salting to further strengthen password protection.
+### Peppering Salted Hash
+Peppering adds an additional layer of security by incorporating a secret value, known as a pepper, to the password before hashing. Unlike salts, peppers are not stored with the password but are kept secret within the application code or a secure environment. This makes it more challenging for attackers to crack the password hashes, even if they gain access to the database, as they would also need the secret pepper value.
 
-### Storing Passwords in a Different Table
-Storing passwords in a separate table from other user information can enhance security by reducing the risk of a full database breach. If an attacker gains access to one table, they won't automatically have access to password data. This method involves using strict access controls and different encryption keys for the password table, ensuring an extra layer of protection. It also allows for more granular monitoring and auditing of access to sensitive password information.
+### Splitting User Data From Password Data
+Storing passwords in a separate table from other user information can enhance security by reducing the risk of a full database breach. If an attacker gains access to one table, they won't automatically have access to password data. This method involves using strict access controls and different encryption keys for the password table, providing an additional layer of protection and allowing more granular monitoring and auditing of access to sensitive password information.
 
-### Storing Password History
-Storing a history of previously used passwords helps enforce password policies by preventing users from reusing old passwords. This practice can mitigate the risk of compromised accounts due to recycled passwords. When a user changes their password, the new password is checked against the stored history to ensure it hasn't been used before within a certain number of previous iterations. Properly managing password history requires secure storage mechanisms, similar to those used for current passwords, to prevent unauthorized access.
+### Storing Passwords History
+Storing a history of previously used passwords helps enforce password policies by preventing users from reusing old passwords. This practice mitigates the risk of compromised accounts due to recycled passwords. When a user changes their password, the new password is checked against the stored history to ensure it hasn't been used before within a certain number of iterations. Secure storage mechanisms, similar to those used for current passwords, are necessary to prevent unauthorized access to password history.
 
-### Password Requirements
-Implementing strong password requirements is essential for enhancing security. These requirements typically include a minimum length, the inclusion of uppercase and lowercase letters, numbers, and special characters. For example, a secure password might need to be at least 12 characters long and contain a mix of character types to reduce the likelihood of being guessed or cracked. Enforcing these requirements encourages users to create more complex passwords, thereby increasing the overall security of the system and protecting against brute force and dictionary attacks.
+### Passwords Structure Policy
+Implementing strong password requirements is essential for enhancing security. These requirements typically include a minimum length and a mix of uppercase and lowercase letters, numbers, and special characters. For instance, a secure password might need to be at least 12 characters long and contain various character types. Enforcing these requirements encourages users to create more complex passwords, thereby increasing the overall security of the system and protecting against brute force and dictionary attacks.
+
+### Expiration Policies
+Password expiration policies mandate regular password changes to limit the time an attacker can use a compromised password. By requiring users to update their passwords periodically, these policies help reduce the risk of long-term unauthorized access. However, it's important to balance security with usability, as overly frequent changes can lead to user frustration and poor password practices, such as writing down passwords.
+
+### Integrating Security Methods
+Implementing a combination of these methods is crucial for creating a secure password authentication system. Hashing ensures that passwords are not stored in plain text, while salting adds uniqueness to each password hash, defending against rainbow table attacks. Peppering further strengthens this by keeping an additional secret. Storing passwords in a different table and maintaining password history add layers of protection and policy enforcement. Strong password requirements ensure that passwords are inherently secure, and expiration policies limit the window of opportunity for attackers. Together, these measures create a comprehensive security framework that significantly enhances the protection of user passwords and overall system security.
 
 ## Privacy
 ### Username Policy
