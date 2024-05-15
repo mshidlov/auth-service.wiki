@@ -9,13 +9,13 @@ Password security is a fundamental aspect of safeguarding user data and maintain
 ### Password Hashing
 Hashing is a method used to transform plain-text passwords into fixed-length strings of characters, known as hash values, using cryptographic hash functions. This process ensures that the original password cannot be easily retrieved from the hash. Secure hashing algorithms like bcrypt, SHA-256, or Argon2 are designed to be computationally intensive, making it difficult for attackers to use brute force attacks to crack passwords.
 
-### Hash Salting
+### Salting Passwords
 Salting involves adding a unique, random string of characters to each password before hashing. This ensures that even if two users have the same password, their hashes will be different. Salting protects against precomputed hash attacks, such as rainbow tables, by making it impractical to use the same hash function output for different inputs. Each user's salt should be securely stored alongside the hash in the database.
 
-### Peppering Salted Hash
+### Peppering Passwords
 Peppering adds an additional layer of security by incorporating a secret value, known as a pepper, to the password before hashing. Unlike salts, peppers are not stored with the password but are kept secret within the application code or a secure environment. This makes it more challenging for attackers to crack the password hashes, even if they gain access to the database, as they would also need the secret pepper value.
 
-### Splitting User Data From Password Data
+### Splitting Users Data From Passwords Data
 Storing passwords in a separate table from other user information can enhance security by reducing the risk of a full database breach. If an attacker gains access to one table, they won't automatically have access to password data. This method involves using strict access controls and different encryption keys for the password table, providing an additional layer of protection and allowing more granular monitoring and auditing of access to sensitive password information.
 
 ### Storing Passwords History
